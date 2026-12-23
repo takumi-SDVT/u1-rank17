@@ -1,0 +1,39 @@
+$ python3 check/verify.py --selftest
+spectrum_A.json {"valid": true, "rank": 17, "charged_hypers": 290, "n": 290, "neutral_hypers": 0, "norms": {"1": 34, "17/16": 256}, "abs_inner_products": {"0": 544, "1/16": 10880, "3/16": 8704, "1/4": 8704, "5/16": 8704, "7/16": 4352, "1": 17}}
+  rejected - one sign flipped - quadratic equation (0, 1)
+  rejected - one charge changed - quadratic equation (0, 0)
+  rejected - one hyper removed - quadratic equation (0, 0)
+  rejected - one neutral hyper too many - gravitational anomaly: n > 273 + r
+  rejected - b not positive definite - b not positive definite
+  rejected - dependent 18th U(1) - b not positive definite
+  restrictions to the first s U(1)s, n = 256 + 2s, valid for s = 1..17: True
+spectrum_B.json {"valid": true, "rank": 17, "charged_hypers": 290, "n": 290, "neutral_hypers": 0, "norms": {"1": 34, "17/16": 256}, "abs_inner_products": {"0": 544, "1/16": 3840, "3/16": 14336, "1/4": 8704, "5/16": 14336, "15/16": 128, "1": 17}}
+  rejected - one sign flipped - quadratic equation (0, 1)
+  rejected - one charge changed - quadratic equation (0, 0)
+  rejected - one hyper removed - quadratic equation (0, 0)
+  rejected - one neutral hyper too many - gravitational anomaly: n > 273 + r
+  rejected - b not positive definite - b not positive definite
+  rejected - dependent 18th U(1) - b not positive definite
+  restrictions to the first s U(1)s, n = 256 + 2s, valid for s = 1..17: True
+ranks allowed by the two inequalities: 1..17 (consecutive)
+ALL CHECKS PASSED
+
+$ python3 check/make_spectra.py
+wrote spectrum_A
+wrote spectrum_B
+spectrum A columns give the cyclic code of g(x): True
+spectrum B sign vectors are the all-ones column and the Nordstrom-Robinson code: True
+
+$ python3 check/lattice.py
+index of the charge lattice in Z^17: 16777216
+b integral in a basis of the charge lattice: True
+diagonal entries even: True
+
+$ cd lean && lake build   (repeated import warnings removed)
+⚠ [3830/3835] Built AbelianRankT0 (63s)
+info: AbelianRankT0.lean:460:0: 'SixD.max_abelian_rank_T0' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3833/3835] Built MoreSpectra (39s)
+info: MoreSpectra.lean:340:0: 'SixD.realizable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MoreSpectra.lean:341:0: 'SixD.anomalyFree_qB' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: MoreSpectra.lean:342:0: 'SixD.not_equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3835 jobs).

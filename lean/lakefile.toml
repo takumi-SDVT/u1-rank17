@@ -1,0 +1,13 @@
+name = "u1rank17"
+defaultTargets = ["AbelianRankT0", "MoreSpectra"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "788cec44311d33059c33a64c5c1f032cd6768c64"
+
+[[lean_lib]]
+name = "AbelianRankT0"
+
+[[lean_lib]]
+name = "MoreSpectra"
